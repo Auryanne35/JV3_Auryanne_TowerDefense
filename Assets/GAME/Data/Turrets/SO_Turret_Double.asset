@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c9e3aa4cc15ec64bac8919a29382ed0, type: 3}
+  m_Name: SO_Turret_Double
+  m_EditorClassIdentifier: Assembly-CSharp::TurretData
+  turretName: Double
+  cost: 90
+  buttonColor: {r: 0.2509804, g: 0.34901962, b: 0.7019608, a: 1}
+  prefab: {fileID: 2911546526885281272, guid: d66fd9ff5f970e349bb1ede4228a0391, type: 3}
+  range: 6
+  fireRate: 4
+  damage: 2
+  projectilePrefab: {fileID: 1015254514689947337, guid: 0af1c54c0dad23047bab7e6472943224, type: 3}
+  CanAttackFly: 0
