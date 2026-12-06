@@ -1,5 +1,9 @@
 using UnityEngine;
 
+// La tourelle cherche les ennemis autour d'elle avec Physics.OverlapSphere :
+// à chaque image, on demande à Unity tous les colliders dans une sphère invisible
+// de rayon "range". Si l'un d'eux est un ennemi, on le vise et on lui tire dessus.
+// Sa portée, sa cadence et ses dégâts viennent d'un asset TurretData, donnée par Init()
 public class Turret : MonoBehaviour
 {
     [Header("Rotation")] [SerializeField] private Transform head;
@@ -14,7 +18,12 @@ public class Turret : MonoBehaviour
     private bool LineActive = false;
     private LineRenderer line;
     
-
+    // Appelée par le support juste après avoir posé la tourelle
+    public void Init(TurretData newData)
+    {
+        data = newData;
+    }
+    
     //Vérifie si il y a un composant line renderer et s'il s'agit d'une tour laser et set la ligne de tir
     void Start()
     {
@@ -38,10 +47,6 @@ public class Turret : MonoBehaviour
         return data.GetCost();
     }
     
-    public void Init(TurretData newData)
-    {
-        data = newData;
-    }
     private void Update()
     {
         if (data == null) return;
@@ -168,6 +173,7 @@ public class Turret : MonoBehaviour
         projectile.Init(target, data.GetDamage());
     }
 
+    // Affiche la portée quand la tourelle est sélectionnée dans la vue Scene
     private void OnDrawGizmosSelected()
     {
         if (data == null) return;

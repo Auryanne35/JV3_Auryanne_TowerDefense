@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Tout ce qui décrit un niveau : l'argent et les ves de départ, et la liste des vagues
+// Pour faire un niveau plus dur, on duplique l'asset et on change les chiffres : pas une ligne de code
 [CreateAssetMenu(fileName = "Level", menuName = "Tower Defense/Level Data")]
 public class LevelData : ScriptableObject
 {

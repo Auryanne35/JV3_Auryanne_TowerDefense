@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Les données d'une tourelle : son nom et son prix dans la boutique, et sa façon de tirer
+// Ajouter une tourelle au jeu = créer un asset TurretData et le mettre dans la boutique
 [CreateAssetMenu(fileName = "TurretData", menuName = "Tower Defense/Turret Data")]
 public class TurretData : ScriptableObject
 {

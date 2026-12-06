@@ -2,6 +2,7 @@ using UnityEngine.EventSystems;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Gère le choix de la tourelle dans la boutique et la pose sur les supports avec la souris
 public class BuildManager : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
@@ -59,6 +60,7 @@ public class BuildManager : MonoBehaviour
         }
     }
 
+    // Appelé par les boutons de la boutique (ShopButton)
     public void SelectTurret(TurretData data)
     {
         selectedTurret = data;

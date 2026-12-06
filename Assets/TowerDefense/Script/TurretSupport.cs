@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// A mettre sur les cubes où l'on peut poser une tourelle
+// le cube à besoin d'un Collider (pour être cliqué) et d'un Renderer (pour changer de couleur)
 public class TurretSupport : MonoBehaviour
 {
     [SerializeField] private Color hoverColor = Color.yellow;

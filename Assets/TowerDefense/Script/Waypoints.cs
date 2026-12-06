@@ -1,10 +1,13 @@
-using System;
 using UnityEngine;
 
+// A mettre sur un GameObject vide "Waypoints"
+// Ses ENFANTS (des GameObject vides) sont les points de passage des ennemis, dans l'ordre
+// Le premier enfant = point d'apparition, le dernier = la base à défendre
 public class Waypoints : MonoBehaviour
 {
     private Transform[] points;
 
+    // On rempli le tableau une seule fois, au chargement de la scène
     private void Awake()
     {
         points = new Transform[transform.childCount];
@@ -24,6 +27,7 @@ public class Waypoints : MonoBehaviour
         return points.Length;
     }
 
+    // Dessine le chemin dans la vue Scene (pas dans le jeu)
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;

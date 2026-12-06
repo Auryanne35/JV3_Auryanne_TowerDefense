@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Construit la boutique tout seul : un bouton par tourelle de la liste
+// Ajoute une tourelle au jeu = ajouter son asset dans "turrets". Aucun bouton à placer à la main
 public class ShopUI : MonoBehaviour
 {
     [SerializeField] private TurretData[] turrets;

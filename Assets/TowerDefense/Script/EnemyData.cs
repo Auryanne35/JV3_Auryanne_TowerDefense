@@ -1,5 +1,10 @@
 using UnityEngine;
 
+// Les donnée d'un type d'ennemi : ce qu'il EST (ses stats), pas ce qu'il FAIT
+// Le comportement (avancer, prendre des dégâts) reste dans le script Enemy
+// Un ScriptableObject est un fichier de données rangé dans le projet, comme un matériau:
+// on en crée un par type d'ennemi (normal, rapide, tank...) sans écrire de code
+// [CreateAssetMenu] ajoute l'entrée dans la fenêtre Project : clic droitt > Create > TowerDefense > EnemyData
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Tower Defense/Enemy Data")]
 public class EnemyData : ScriptableObject
 {
@@ -24,6 +29,8 @@ public class EnemyData : ScriptableObject
     [SerializeField] private int numberDivision = 3;
     [SerializeField] private float distanceDivision = 10f;
 
+    // Que des getters : en jeu, personne ne doit modifier l'asset
+    // (Une modification faite pendant le Play resterait enregistré dans le fichier !)
     public string GetEnemyName()
     {
         return enemyName;

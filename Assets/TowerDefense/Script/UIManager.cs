@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 
+// Met à jour tous les textes de l'interface à chaque image
 public class UIManager : MonoBehaviour
 {
     [Header("Managers")]

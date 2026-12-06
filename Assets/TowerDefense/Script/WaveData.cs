@@ -1,5 +1,8 @@
 using UnityEngine;
 
+// Un groupe d'ennemis identiques : quel ennemi, combien, et le temps entre deux apparitions
+// C'est l'ancienne classe Wave du WaveManager, qui donne maintenant un EnemyData au lieu d'un prefab
+// Pas un scriptableObject : une petite classe [System.Serializable] qu'on remplit d'an l'Inspector de la vague
 [System.Serializable]
 public class WaveGroup
 {
@@ -22,6 +25,9 @@ public class WaveGroup
         return spawnInterval;
     }
 }
+
+// Une vague : plusieurs groupes joués l'un après l'autre
+// Exemple : 6 ennemis normaux, puis 4 rapides, puis 1 tank pour finir
 [CreateAssetMenu(fileName = "Wave", menuName = "Tower Defense/Wave Data")]
 public class WaveData : ScriptableObject
 {

@@ -2,6 +2,8 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
+// Un bouton de la boutique. Il n'est pas placé à la main : c'est ShopUI qui le crée
+// à partir d'un prefab, une fois par tourelle, et lui donne ses données avec Setup()
 public class ShopButton : MonoBehaviour
 {
     [SerializeField] private Button button;
@@ -12,6 +14,7 @@ public class ShopButton : MonoBehaviour
     private BuildManager buildManager;
     private GameManager gameManager;
 
+    // Appelée par ShopUI juste après avoir créé le bouton 
     public void Setup(TurretData newData, BuildManager newBuildManager, GameManager newGameManager)
     {
         data = newData;

@@ -1,5 +1,10 @@
 using UnityEngine;
 
+// un ennemi suit les points du chemin (Waypoints) les uns après les autres 
+// Il a besoin d'un collider pour que les tourelles le détectent (Physics.OverlapSphere)
+// C'est un prefab : il ne peut pas avoir de référence vers la scène dans l'inspector,
+// C'est le WaveManager qui les lui donne avec Init() quand il le crée
+// Ses stats ne sont plus écrites ici : elles viennent d'un asset EnemyData
 public class Enemy : MonoBehaviour
 {
     private EnemyData data;
@@ -12,6 +17,7 @@ public class Enemy : MonoBehaviour
     
     private bool isDead = false;
 
+    // Appelé par le WaveManager ou un autre ennemi juste après avoir créé l'ennemi
     //Le waypointIndex est donner au démarage pour que les ennemis créé par d'autres ennemis puisse continuer leur chemin
     public void Init(GameManager newGameManager, WaveManager newWaveManager, Waypoints newWaypoints, EnemyData newData, int newWaypointsIndex)
     {
@@ -41,6 +47,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Appelée par un projectile (ou une tourelle) qui touche l'ennemi
     public void TakeDamage(int amount)
     {
         if (isDead) return;

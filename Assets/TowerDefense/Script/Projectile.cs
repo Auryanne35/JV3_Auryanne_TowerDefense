@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+// le projectile fonce vers sa cible et lui inflige des dégâts en arrivant
 public class Projectile : MonoBehaviour
 {
     [SerializeField] private float speed = 20f;
@@ -8,6 +9,7 @@ public class Projectile : MonoBehaviour
     private Enemy target;
     private int damage;
 
+    // Appelée par la tourelle juste après avoir créé le projectile
     public void Init(Enemy newTarget, int newDamage)
     {
         target = newTarget;

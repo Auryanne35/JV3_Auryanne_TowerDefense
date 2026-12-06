@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 
+// Le WaveManager gère le compte à rebours entre les vagues et fait apparaître les ennemis
+// Les vagues ne sont plus réglées ici : il les lit dans le niveau (LevelData) du GameManager
 public class WaveManager : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
@@ -18,6 +20,7 @@ public class WaveManager : MonoBehaviour
         level = gameManager.GetLevel();
         countdown = level.GetFirstCountdown();
     }
+    // Getters : les autres scripts peuvent LIRE les valeurs
     public int GetWaveNumber()
     {
         return currentWave;
@@ -38,6 +41,8 @@ public class WaveManager : MonoBehaviour
         return countdown;
     }
 
+    // Appelée par Enemy quand il meurt ou arrive au bout
+    //Pas de "SetEnnemiesAlive" : on ne veut pas qu'un script mette n'importe qu'elle valeur
     public void EnemyRemoved()
     {
         ennemiesAlive--;
@@ -63,16 +68,19 @@ public class WaveManager : MonoBehaviour
         }
     }
 
+    // Bouton "Lancer la vague" : on saute le compte à rebours
     public void StartWavesNow()
     {
         countdown = 0f;
     }
     
+    // Vrai quand on attend entre deux vagues (sert à l'UI)
     public bool IsWaiting()
     {
         return !isSpawning && ennemiesAlive == 0 && currentWave < level.GetWaveCount();
     }
 
+    // Une coroutine peut "attendre" (yield) sans bloquer le jeu
     private IEnumerator SpawnWaves()
     {
         isSpawning = true;

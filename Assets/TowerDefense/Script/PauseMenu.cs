@@ -1,9 +1,9 @@
-using System;
-using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+// Le menu pause de la scène jeu : Échap ouvre et ferme le panneau
+// Il permet aussi d'ouvrir les réglages et de revenir au menu principal
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
@@ -39,6 +39,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    // Bouton "Pause" (ou touche Échap)
     public void Pause()
     {
         if (gameManager.IsGameOver()) return;
@@ -49,6 +50,7 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(true);
     }
 
+    // Bouton "Reprendre" (ou touche Échap)
     public void Resume()
     {
         isPaused = false;
@@ -57,12 +59,14 @@ public class PauseMenu : MonoBehaviour
         settingPanel.SetActive(false);
     }
 
+    // Bouton "Réglages"
     public void OpenSettings()
     {
         pausePanel.SetActive(false);
         settingPanel.SetActive(true);
     }
 
+    // Bouton "Menu Principal" (dans la pause et sur l'écran de fin)
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;

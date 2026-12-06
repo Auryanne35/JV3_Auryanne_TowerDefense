@@ -1,6 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+// Déplacement de la caméra : ZQSD (ou clèche), souris sur les bords de l'écran (optionnel)
+// et zoom avec la molette
+// le projet utilise le nouvel Input System : Keyboard.current / Mouse.current
+// Remarque : wKey correspond à la touche physique en haut à gauche, donc Z sur un clavier AZERTY
 public class CameraController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 15f;

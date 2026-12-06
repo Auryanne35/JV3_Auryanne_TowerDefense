@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 
 
+// Le panneau des réglages : il remplit les listes, affiche les valeurs actuelles
+// et transmet chaque changement à GameSettings. Le même panneau sert au menu principal et à la pause
 public class SettingsMenu : MonoBehaviour
 {
     [Header("Contrôle du panneau")]
@@ -17,6 +19,7 @@ public class SettingsMenu : MonoBehaviour
     
     private List<Resolution> resolutions = new List<Resolution>();
 
+    // Start n'est appelée qu'à la première ouverture du panneau (il est caché au lancement)
     private void Start()
     {
         SetupQuality();
@@ -62,6 +65,7 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.SetValueWithoutNotify(currentIndex);
     }
 
+    // --------- Les événements des contrôles ----------
     private void OnQualityChanged(int index)
     {
         GameSettings.SetQuality(index);
@@ -83,6 +87,7 @@ public class SettingsMenu : MonoBehaviour
         GameSettings.SetVolume(value);
     }
 
+    // Bouton "Retour"
     public void Close()
     {
         GameSettings.Save();
