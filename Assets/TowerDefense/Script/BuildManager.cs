@@ -12,6 +12,10 @@ public class BuildManager : MonoBehaviour
     private TurretData selectedTurret;
     private TurretSupport hoveredSupport;
     private bool pressOnMap = false;
+    
+    // Pour vérifier le double clic sur téléphone
+    private float lastTapTime = 0f;
+    [SerializeField] private float doubleTapDelay = 0.3f;
 
     private void Update()
     {
@@ -50,10 +54,28 @@ public class BuildManager : MonoBehaviour
             Build(hoveredSupport);
         }
         
-        // Si la souris est au-dessus d'un support et que l'on appui sur clic droit, on essai de détruire la tourelle
-        if (hoveredSupport != null && Mouse.current.rightButton.wasPressedThisFrame)
+        // Si la souris est au-dessus d'un support 
+        if (hoveredSupport != null)
         {
-            DestroyTurret(hoveredSupport);
+            //et que l'on appui sur clic droit, on essai de détruire la tourelle
+            if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                DestroyTurret(hoveredSupport);
+            }
+
+            // ou que l'on double clique sur téléphone
+            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+            {
+                if (Time.time - lastTapTime < doubleTapDelay)
+                {
+                    DestroyTurret(hoveredSupport);
+                    lastTapTime = 0f;
+                }
+                else
+                {
+                    lastTapTime = Time.time;
+                }
+            }
         }
     }
 

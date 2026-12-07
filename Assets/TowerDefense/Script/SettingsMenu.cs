@@ -13,6 +13,9 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private Toggle fullScreenToggle;
     [SerializeField] private Slider volumeSlider;
+
+    [Header("seulement sur PC")]
+    [SerializeField] private GameObject[] desktopOnlyRows;
     
     [Header("Retour")]
     [SerializeField] private GameObject previousPanel;
@@ -22,6 +25,13 @@ public class SettingsMenu : MonoBehaviour
     // Start n'est appelée qu'à la première ouverture du panneau (il est caché au lancement)
     private void Start()
     {
+        if (Application.isMobilePlatform)
+        {
+            foreach (GameObject row in desktopOnlyRows)
+            {
+                row.SetActive(false);
+            }
+        }
         SetupQuality();
         SetupResolution();
         

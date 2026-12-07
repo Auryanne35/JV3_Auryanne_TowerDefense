@@ -2789,6 +2789,9 @@ MonoBehaviour:
   resolutionDropdown: {fileID: 3472128318149684549}
   fullScreenToggle: {fileID: 5146102994633723523}
   volumeSlider: {fileID: 5106715053035667175}
+  desktopOnlyRows:
+  - {fileID: 9033461023608358763}
+  - {fileID: 1083484042876344991}
   previousPanel: {fileID: 0}
 --- !u!1 &5976973836191606082
 GameObject:
